@@ -1,0 +1,153 @@
+{
+    "invoice_number": "2606231703KT0STVIE",
+    "invoice_date": "2026-06-22",
+    "due_date": "2026-06-22",
+    "restaurant": {
+        "name": "UMANARI",
+        "phone": "+62812227082"
+    },
+    "cashier": {
+        "open_time": "22 Jun 2026 11:53",
+        "name": "DESI SAFTAWATI",
+        "dine_in": "1 Pax"
+    },
+    "payment_status": "LUNAS",
+    "items": [
+        {
+            "name": "DRAGON FRUIT JUICE",
+            "qty": 2,
+            "price": 42000
+        },
+        {
+            "name": "GINGER CARROT JUICE",
+            "qty": 1,
+            "price": 42000
+        },
+        {
+            "name": "GREEN HEALTH JUICE",
+            "qty": 7,
+            "price": 42000
+        },
+        {
+            "name": "KIAMBOI LEMON CUI",
+            "qty": 1,
+            "price": 42000
+        },
+        {
+            "name": "LEMONADE MINT MOJITO",
+            "qty": 4,
+            "price": 42000
+        },
+        {
+            "name": "LEMONGRASS LIMESQUASH",
+            "qty": 4,
+            "price": 42000
+        },
+        {
+            "name": "Laksa Signature",
+            "qty": 1,
+            "price": 55000
+        },
+        {
+            "name": "Nasi Putih",
+            "qty": 6,
+            "price": 10000
+        },
+        {
+            "name": "PINA COLADA",
+            "qty": 2,
+            "price": 42000
+        },
+        {
+            "name": "SUMMER PINK",
+            "qty": 1,
+            "price": 42000
+        },  
+        {
+            "name": "Salted Egg Chicken",
+            "qty": 1,
+            "price": 55000
+        },  
+        {
+            "name": "Smoked Beef Toungue Aceh Sambal",
+            "qty": 1,
+            "price": 79000
+        },
+        {
+            "name": "Spaghetti with Creamy Mushroom Sauce",
+            "qty": 1,
+            "price": 59000
+        },
+        {
+            "name": "Strawberry Smoothie",
+            "qty": 2,
+            "price": 42000
+        },
+        {
+            "name": "Umanari Grilled Beef Gepuk",
+            "qty": 1,
+            "price": 89000
+        },
+        {
+            "name": "Umanari Shrimp Tom Yum",
+            "qty": 6,
+            "price": 55000
+        },
+        {
+            "name": "WATERMELON LEMONADE",
+            "qty": 3,
+            "price": 42000
+        },
+        {
+            "name": "Wok Char Kway Teow",
+            "qty": 1,
+            "price": 45000
+        },
+        {
+            "name": "Wok Fried Udon",
+            "qty": 1,
+            "price": 49000
+        },
+        {
+            "name": "Chocolate Banana Smoothie",
+            "qty": 5,
+            "price": 42000
+        },
+        {
+            "name": "Chicken Teriyaki Donburi",
+            "qty": 1,
+            "price": 49000
+        },
+        {
+            "name": "Chicken Snitzel",
+            "qty": 4,
+            "price": 69000
+        },
+        {
+            "name": "Chicken Herbal Soup",
+            "qty": 2,
+            "price": 65000
+        },
+        {
+            "name": "Brongkos Java Style",
+            "qty": 1,
+            "price": 59000
+        },
+        {
+            "name": "Betutu Grilled Beef Ribs",
+            "qty": 5,
+            "price": 89000
+        },
+        {
+            "name": "Beef Snit",
+            "qty": 6,
+            "price": 85000
+        } 
+    ],
+    "subtotal": 3634000,
+    "pb1": 363400,
+    "service": 181700,
+    "total": 4179100,
+    "payment_method": "Cash",
+    "printed_time" : "2026-06-22 13:55"
+}
