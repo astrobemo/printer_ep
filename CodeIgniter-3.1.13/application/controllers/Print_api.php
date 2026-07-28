@@ -1440,7 +1440,7 @@ class Print_api extends CI_Controller {
 			: ('Q-' . str_pad((string) (isset($payload['queue_number']) ? (int) $payload['queue_number'] : 0), 3, '0', STR_PAD_LEFT));
 		$tanggalOrder = isset($payload['tanggal']) ? $this->formatDateForPrint((string) $payload['tanggal']) : date('d/m/Y');
 		$noInvoice = isset($payload['no_invoice']) ? trim((string) $payload['no_invoice']) : '-';
-		$kasirName = isset($payload['kasir_name']) ? trim((string) $payload['kasir_name']) : '-';
+		$kasirName = isset($payload['kasir']) ? trim((string) $payload['kasir']) : '-';
 
 		// ========================== company ==========================
 		$companyName = isset($payload['company']['name']) ? trim((string) $payload['company']['name']) : '';
@@ -1579,7 +1579,7 @@ class Print_api extends CI_Controller {
 			$printer->text($text."\n");
 		}
 
-		$text = $this->justifyRow('Kembalian ', number_format($total - $paymentAmount, 0, ',', '.'), $maxCharB," ");
+		$text = $this->justifyRow('Kembalian ', number_format($paymentAmount - $total, 0, ',', '.'), $maxCharB," ");
 		$printer->text($text);
 		$printer->feed(2);
 
@@ -1590,7 +1590,7 @@ class Print_api extends CI_Controller {
 		$printer->text("Domo Arigato Gozaimasu!\n");
 		
 		$qrString = 'https://linktr.ee/tamatex?utm_source=qr_code';
-		$qrImage = isset($payload['qr_link']) ? trim((string) $payload['qr_link']) : realpath(APPPATH . '../../images/qrcode_tamatex_125.png');
+		$qrImage = isset($payload['qr_link']) ? trim((string) $payload['qr_link']) : realpath(APPPATH . '../../images/qrcode_tamatex_75.png');
 		$lockedSizeQR = $this->get_locked_column_mode_size();
         $fpathQR = \Mike42\Escpos\EscposImage::load($qrImage, false);
         $this->print_column_8dot_with_pacing($printer, $fpathQR, $lockedSizeQR);
