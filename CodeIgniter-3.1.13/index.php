@@ -90,6 +90,46 @@ switch (ENVIRONMENT)
 }
 
 /*
+ * ---------------------------------------------------------------
+ * GLOBAL CORS FALLBACK
+ * ---------------------------------------------------------------
+ *
+ * Ensure preflight and non-controller responses also include CORS headers.
+ */
+$allowedOrigins = array(
+	'https://sistem.faithfultdj.com'
+);
+
+if (isset($_SERVER['HTTP_ORIGIN']))
+{
+	$requestOrigin = trim((string) $_SERVER['HTTP_ORIGIN']);
+	if (in_array($requestOrigin, $allowedOrigins, TRUE))
+	{
+		header('Access-Control-Allow-Origin: ' . $requestOrigin);
+		header('Vary: Origin');
+		header('Access-Control-Allow-Credentials: true');
+	}
+	else
+	{
+		header('Access-Control-Allow-Origin: *');
+	}
+}
+else
+{
+	header('Access-Control-Allow-Origin: *');
+}
+
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, Accept, Origin');
+header('Access-Control-Max-Age: 86400');
+
+if (isset($_SERVER['REQUEST_METHOD']) && strtoupper($_SERVER['REQUEST_METHOD']) === 'OPTIONS')
+{
+	header('HTTP/1.1 204 No Content');
+	exit(0);
+}
+
+/*
  *---------------------------------------------------------------
  * SYSTEM DIRECTORY NAME
  *---------------------------------------------------------------

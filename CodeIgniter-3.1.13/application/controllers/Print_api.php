@@ -19,9 +19,22 @@ class Print_api extends CI_Controller {
 
 	private function applyCorsHeaders()
 	{
-		$this->output->set_header('Access-Control-Allow-Origin: *');
-		$this->output->set_header('Access-Control-Allow-Methods: POST, OPTIONS');
-		$this->output->set_header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+		$origin = isset($_SERVER['HTTP_ORIGIN']) ? trim((string) $_SERVER['HTTP_ORIGIN']) : '';
+		$allowedOrigins = array(
+			'https://sistem.faithfultdj.com'
+		);
+
+		if ($origin !== '' && in_array($origin, $allowedOrigins, true)) {
+			$this->output->set_header('Access-Control-Allow-Origin: ' . $origin);
+			$this->output->set_header('Vary: Origin');
+			$this->output->set_header('Access-Control-Allow-Credentials: true');
+		} else {
+			$this->output->set_header('Access-Control-Allow-Origin: *');
+		}
+
+		$this->output->set_header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+		$this->output->set_header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With, Accept, Origin');
+		$this->output->set_header('Access-Control-Max-Age: 86400');
 
 	}
 
@@ -1577,7 +1590,12 @@ class Print_api extends CI_Controller {
 		$printer->text("Domo Arigato Gozaimasu!\n");
 		
 		$qrString = 'https://linktr.ee/tamatex?utm_source=qr_code';
-		$this->printQrCodeWithFallback($printer, $qrString, 6, 220);
+		$qrImage = isset($payload['qr_link']) ? trim((string) $payload['qr_link']) : realpath(APPPATH . '../../images/qrcode_tamatex_125.png');
+		$lockedSizeQR = $this->get_locked_column_mode_size();
+        $fpathQR = \Mike42\Escpos\EscposImage::load($qrImage, false);
+        $this->print_column_8dot_with_pacing($printer, $fpathQR, $lockedSizeQR);
+
+		// $this->printQrCodeWithFallback($printer, $qrString, 6, 220);
 
 		$printer->text("Barang yang sudah dibeli\n tidak dapat ditukar");
 		$printer->feed();
