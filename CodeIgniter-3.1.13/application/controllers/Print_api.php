@@ -1545,7 +1545,7 @@ class Print_api extends CI_Controller {
 		foreach ($itemsToPrint as $idx => $item) {
 			$name = isset($item['name']) ? trim((string) $item['name']) : '-';
 			$warna = isset($item['warna']) && trim((string) $item['warna']) !== '' ? (' ' . trim((string) $item['warna'])) : '';
-			$fullName = trim(($idx+1).". ".($name));
+			$fullName = trim(($idx+1).". ".($name)." ".$warna);
 			$qty = isset($item['qty']) ? (string) $item['qty'] : '0';
 			$harga = isset($item['hargajual']) ? 'Rp '.number_format((float) $item['hargajual'], 0, ',', '.') : '0';
 
