@@ -901,8 +901,7 @@ class Print_api extends CI_Controller {
 		$companyCity = isset($payload['company']['city']) ? trim((string) $payload['company']['city']) : '';
 		$companyPhone = isset($payload['company']['phone']) ? trim((string) $payload['company']['phone']) : '';
 		$companyRekening = isset($payload['company']['rekening_bank']) ? trim((string) $payload['company']['rekening_bank']) : '';
-		$ongkosKirim = isset($payload['ongkos_kirim']) ? (float) $payload['ongkos_kirim'] : 0;
-
+		
 		$itemsToPrint = array();
 		if (isset($payload['items']) && is_array($payload['items'])) {
 			foreach ($payload['items'] as $item) {
@@ -1448,6 +1447,7 @@ class Print_api extends CI_Controller {
 		$companyCity = isset($payload['company']['city']) ? trim((string) $payload['company']['city']) : '';
 		$companyPhone = isset($payload['company']['phone']) ? trim((string) $payload['company']['phone']) : '';
 		$companyRekening = isset($payload['company']['rekening_bank']) ? trim((string) $payload['company']['rekening_bank']) : '';
+		$ongkosKirim = isset($payload['ongkos_kirim']) ? (float) $payload['ongkos_kirim'] : 0;
 
 		// ========================== payments ==========================
 		$payments = isset($payload['payments']) && is_array($payload['payments']) ? $payload['payments'] : array();
@@ -1563,6 +1563,17 @@ class Print_api extends CI_Controller {
 
 		$printer->selectPrintMode(\Mike42\Escpos\Printer::FONT_A);
 		$printer->text(str_repeat('_', $maxCharA) . "\n");
+
+		$text = $this->justifyRow('Subtotal', number_format($total, 0, ',', '.'), $maxChars, " ");
+		$printer->text($text);
+		$printer->feed();
+
+		if($ongkosKirim > 0) {
+			$total += $ongkosKirim;
+			$text = $this->justifyRow('Ongkos Kirim', number_format($ongkosKirim, 0, ',', '.'), $maxChars, " ");
+			$printer->text($text);
+			$printer->feed();
+		}
 		
 		$printer->selectPrintMode(\Mike42\Escpos\Printer::FONT_B);
 		$printer->setJustification(\Mike42\Escpos\Printer::JUSTIFY_LEFT);
