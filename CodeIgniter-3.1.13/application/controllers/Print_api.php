@@ -1564,13 +1564,15 @@ class Print_api extends CI_Controller {
 		$printer->selectPrintMode(\Mike42\Escpos\Printer::FONT_A);
 		$printer->text(str_repeat('_', $maxCharA) . "\n");
 
-		$text = $this->justifyRow('Subtotal', number_format($total, 0, ',', '.'), $maxChars, " ");
+		$printer->selectPrintMode(\Mike42\Escpos\Printer::FONT_B);
+
+		$text = $this->justifyRow('Subtotal', number_format($total, 0, ',', '.'), $maxCharB, " ");
 		$printer->text($text);
 		$printer->feed();
 
 		if($ongkosKirim > 0) {
 			$total += $ongkosKirim;
-			$text = $this->justifyRow('Ongkos Kirim', number_format($ongkosKirim, 0, ',', '.'), $maxChars, " ");
+			$text = $this->justifyRow('Ongkos Kirim', number_format($ongkosKirim, 0, ',', '.'), $maxCharB, " ");
 			$printer->text($text);
 			$printer->feed();
 		}
