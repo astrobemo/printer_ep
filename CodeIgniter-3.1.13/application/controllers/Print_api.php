@@ -624,6 +624,7 @@ class Print_api extends CI_Controller {
 			? trim((string) $payload['queue_number_display'])
 			: ('Q-' . str_pad((string) (isset($payload['queue_number']) ? (int) $payload['queue_number'] : 0), 3, '0', STR_PAD_LEFT));
 		$tanggalOrder = isset($payload['tanggal']) ? $this->formatDateForPrint((string) $payload['tanggal']) : date('d/m/Y');
+		$is_priority = isset($payload['is_priority']) ? (bool) $payload['is_priority'] : false;
 
 		$itemsToPrint = array();
 		if (isset($payload['items']) && is_array($payload['items'])) {
@@ -673,7 +674,7 @@ class Print_api extends CI_Controller {
 		$printer->selectPrintMode(\Mike42\Escpos\Printer::FONT_B);
 		$printer->setJustification(\Mike42\Escpos\Printer::JUSTIFY_LEFT);
 		$printer->setTextSize(1, 1);
-		$printer->text("GUDANG \n");
+		$printer->text("GUDANG".($is_priority ? "- PRIORITY" : "")." \n");
 
 		// $printer->setJustification(\Mike42\Escpos\Printer::JUSTIFY_LEFT);
 		
@@ -736,7 +737,7 @@ class Print_api extends CI_Controller {
 		$printer->selectPrintMode(\Mike42\Escpos\Printer::FONT_B);
 		$printer->setJustification(\Mike42\Escpos\Printer::JUSTIFY_LEFT);
 		$printer->setTextSize(1, 1);
-		$printer->text("QC". "\n");
+		$printer->text("QC".($is_priority ? "- PRIORITY" : ""). "\n");
 
 		$printer->selectPrintMode(\Mike42\Escpos\Printer::FONT_A);
 		$printer->setJustification(\Mike42\Escpos\Printer::JUSTIFY_LEFT);
