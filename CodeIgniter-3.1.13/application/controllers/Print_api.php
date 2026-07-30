@@ -6,6 +6,12 @@ class Print_api extends CI_Controller {
 	private $network_default = '192.168.10.229';
 	// private $network_default = '169.254.108.220';	
 
+	public function __construct()
+	{
+		parent::__construct();
+		date_default_timezone_set('Asia/Jakarta');
+	}
+
 	public function index()
 	{
 		echo 'welcome_message';
