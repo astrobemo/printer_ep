@@ -1599,7 +1599,7 @@ class Print_api extends CI_Controller {
 			$printer->text($text."\n");
 		}
 
-		$text = $this->justifyRow('Kembalian ', number_format($paymentAmount - $total, 0, ',', '.'), $maxCharB," ");
+		$text = $this->justifyRow('Kembalian ', number_format($total_payment - $total, 0, ',', '.'), $maxCharB," ");
 		$printer->text($text);
 		$printer->feed(2);
 
